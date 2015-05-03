@@ -4,6 +4,8 @@
 
 ## Model
 
+## Collection
+
 ## View
 
 ## Controller
