@@ -38,7 +38,7 @@ A collection of models. The `set`, `get`, `get_some`, `get_all`, `has` and `dele
 
 ## View
 
-Front-end implementations. The `get_fragment`, `get_template` and `fill` methods as well as `widgets` are available.
+Front-end implementations. The `get_fragment`, `get_template` and `fill` methods as well as `widgets` are available. Views should not directly access `location` or navigate to other URLs; that should be done by the corresponding controller.
 
 ## Helper
 
