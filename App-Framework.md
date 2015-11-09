@@ -26,11 +26,11 @@ this.trigger(':SearchRequested', { params });
 
 ## DataSource
 
-Currently only IndexedDB is implemented as the database back-end.
+Currently only [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) is implemented as the database back-end. [Web Storage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API) could be added here.
 
 ## Model
 
-Models should not directly access DOM or `location`.
+Models should not directly access DOM or `location`. Each model item is usually retrieved via a Collection.
 
 ## Collection
 
@@ -42,7 +42,7 @@ Front-end implementations. The `get_fragment`, `get_template` and `fill` methods
 
 ## Helper
 
-Small UI parts used in views.
+Small, reusable UI parts used in views.
 
 ## Controller
 
