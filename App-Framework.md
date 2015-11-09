@@ -1,6 +1,6 @@
 ## How it works
 
-The FlareTail.js app library is a MVC Web app framework under development, purely based on ECMAScript 2015. It learns the structure from other popular frameworks like CakePHP and Backbone.js.
+The FlareTail.js app library is a MVC Web app framework *under development*, purely based on ECMAScript 2015 and Service Workers. It learns the structure from other popular frameworks like CakePHP and Backbone.js.
 
 ## Router
 
