@@ -24,11 +24,11 @@ this.on('V:SearchRequested', data => this.exec_search(data.params));
 this.trigger(':SearchRequested', { params });
 ```
 
-## View
+## Views
 
-Front-end implementations. The `get_fragment`, `get_template` and `fill` methods as well as `widgets` are available. Views should not directly access `location` or navigate to other URLs; that should be done by the corresponding controller.
+Front-end implementations. The `get_fragment`, `get_template` and `fill` methods as well as `widgets` are available. Views should not directly access `location` or navigate to other URLs; that should be done by the corresponding Controller.
 
-## Helper
+## Helpers
 
 Small, reusable UI parts used in views.
 
@@ -42,18 +42,18 @@ This typically offers the frontend catch-all mechanism for backend Collections, 
 
 # Worker thread
 
-## DataSource
+## DataSources
 
 Currently only [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) is implemented as the database back-end. [Web Storage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API) could be added here.
 
-## Model
+## Models
 
 Models should not directly access DOM or `location`. Each model item is usually retrieved via a Collection.
 
-## Collection
+## Collections
 
 A collection of models. The `set`, `get`, `get_some`, `get_all`, `has` and `delete` methods are available.
 
-## Service
+## Services
 
-Backend services run on the Service Worker. Handle push notifications as well.
+Backend services run on the Service Worker. Handle periodic tasks and push notifications as well.
