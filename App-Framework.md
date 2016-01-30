@@ -1,5 +1,18 @@
 The FlareTail.js app library is a multithreaded MVC Web app framework *under development*, purely based on ECMAScript 2015 and Service Workers. It learns the structure from other popular frameworks like CakePHP and Backbone.js.
 
+# Main & Worker
+
+## Events
+
+Events can be used everywhere to establish inter-thread communications among MVC + Service.
+
+```js
+// In a controller
+this.on('V:SearchRequested', data => this.exec_search(data.params));
+// in a view
+this.trigger(':SearchRequested', { params });
+```
+
 # Main thread
 
 ## Router
@@ -11,17 +24,6 @@ BzDeck.router = new FlareTail.app.Router(BzDeck);
 BzDeck.router.locate();
 // Navigate to other URL
 BzDeck.router.navigate('/home/requests')
-```
-
-## Events
-
-Events can be used everywhere to communicate within MVC.
-
-```js
-// In a controller
-this.on('V:SearchRequested', data => this.exec_search(data.params));
-// in a view
-this.trigger(':SearchRequested', { params });
 ```
 
 ## Views
