@@ -56,6 +56,6 @@ Models should not directly access DOM or `location`. Each model item is usually 
 
 A collection of models. The `set`, `get`, `get_some`, `get_all`, `has` and `delete` methods are available.
 
-## Services
+## Handlers
 
-Backend services run on the Service Worker. Handle periodic tasks and push notifications as well.
+Background services run on a shared worker. Handle bootstrapping, periodic, and other general tasks.
