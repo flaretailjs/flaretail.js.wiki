@@ -1,10 +1,10 @@
-The FlareTail.js app library is a multithreaded MVC Web app framework *under development*, purely based on ECMAScript 2015 and Service Workers. It learns the structure from other popular frameworks like CakePHP and Backbone.js.
+The FlareTail.js app library is a multithreaded MVC-extended Web app framework *under development*, purely based on ECMAScript and Workers.
 
 # Main & Worker
 
 ## Events
 
-Events can be used everywhere to establish inter-thread communications among MVC + Service.
+Events can be used everywhere to establish inter-thread communications among MVCH.
 
 ```js
 // In a controller
@@ -14,17 +14,6 @@ this.trigger(':SearchRequested', { params });
 ```
 
 # Main thread
-
-## Router
-
-```js
-// Activate the router
-BzDeck.router = new FlareTail.app.Router(BzDeck);
-// Find a route from the current URL
-BzDeck.router.locate();
-// Navigate to other URL
-BzDeck.router.navigate('/home/requests')
-```
 
 ## Views
 
@@ -38,11 +27,24 @@ Small, reusable UI parts used in views.
 
 Controllers should not directly access DOM.
 
+## Router
+
+```js
+// Activate the router
+BzDeck.router = new FlareTail.app.Router(BzDeck);
+// Find a route from the current URL
+BzDeck.router.locate();
+// Navigate to other URL
+BzDeck.router.navigate('/home/requests')
+```
+
 ## WorkerProxy
 
 This typically offers the frontend catch-all mechanism for backend Collections, forwarding all method calls from the main thread to the service worker and receiving the results from the worker. This allows Controllers to seamlessly access Collections.
 
 # Worker thread
+
+These classes/instances work on the shared worker, so they cannot directly access DOM or `location`.
 
 ## DataSources
 
@@ -50,7 +52,7 @@ Currently only [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/Inde
 
 ## Models
 
-Models should not directly access DOM or `location`. Each model item is usually retrieved via a Collection.
+Each model item is usually retrieved via a Collection.
 
 ## Collections
 
@@ -58,4 +60,4 @@ A collection of models. The `set`, `get`, `get_some`, `get_all`, `has` and `dele
 
 ## Handlers
 
-Background services run on a shared worker. Handle bootstrapping, periodic, and other general tasks.
+Handle bootstrapping, periodic, and other general tasks as background Controllers. Not called Services to avoid confusion with service workers.
